@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelForge</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">PixelForge</div>
+      <nav>
+        <button class="nav-item active" data-view="image">Image Studio</button>
+        <a class="nav-item" href="video.html">Video Studio</a>
+        <a class="nav-item" href="batch.html">Batch Processing</a>
+        <a class="nav-item" href="batch.html#presetPanel">Presets</a>
+        <a class="nav-item" href="batch.html#historySection">History</a>
+        <a class="nav-item" href="batch.html#settingsPanel">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="toolbar">
+        <span class="toolbar-title" id="fileInfo">Belum ada gambar</span>
+        <div class="toolbar-controls">
+          <button id="openFile" title="Pilih gambar">Buka</button>
+          <button id="zoomOut" title="Perkecil">−</button>
+          <span id="zoomLevel">Fit</span>
+          <button id="zoomIn" title="Perbesar">+</button>
+          <button id="fitScreen" title="Sesuaikan ke layar">Fit</button>
+        </div>
+      </header>
+      <section class="canvas" id="canvas">
+        <div class="dropzone" id="dropzone">
+          <p class="dz-title">Drop gambar di sini</p>
+          <p class="dz-sub">PNG, JPG, WEBP, BMP, TIFF • atau klik untuk memilih</p>
+          <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff" hidden />
+        </div>
+        <div class="preview-wrap" id="previewWrap" hidden>
+          <img id="previewImg" alt="Pratinjau pixel art" />
+        </div>
+      </section>
+    </main>
+
+    <aside class="settings-panel">
+      <h3>Pixel</h3>
+      <label>Ukuran pixel <output id="pixelSizeOut">1</output>
+        <input type="range" id="pixelSize" min="1" max="64" value="1" />
+      </label>
+      <label>Lebar output (px, kosong = asli)
+        <input type="number" id="outWidth" min="1" max="4096" placeholder="auto" />
+      </label>
+      <label>Tinggi output (px, kosong = asli)
+        <input type="number" id="outHeight" min="1" max="4096" placeholder="auto" />
+      </label>
+
+      <h3>Warna</h3>
+      <label>Palet
+        <select id="palette"></select>
+      </label>
+      <label>Jumlah warna (Auto) <output id="colorsOut">32</output>
+        <input type="range" id="colors" min="2" max="64" value="32" />
+      </label>
+
+      <h3>Dithering</h3>
+      <label>Mode
+        <select id="dither">
+          <option value="none">None</option>
+          <option value="floyd">Floyd–Steinberg</option>
+          <option value="bayer">Bayer (ordered)</option>
+        </select>
+      </label>
+      <label>Intensitas Bayer <output id="ditherOut">100</output>%
+        <input type="range" id="ditherIntensity" min="0" max="100" value="100" />
+      </label>
+
+      <h3>Efek</h3>
+      <label>Brightness <output id="brightnessOut">100</output>%
+        <input type="range" id="brightness" min="0" max="200" value="100" />
+      </label>
+      <label>Contrast <output id="contrastOut">100</output>%
+        <input type="range" id="contrast" min="0" max="200" value="100" />
+      </label>
+      <label>Saturation <output id="saturationOut">100</output>%
+        <input type="range" id="saturation" min="0" max="200" value="100" />
+      </label>
+      <label>Rotasi
+        <select id="rotate">
+          <option value="0">0°</option>
+          <option value="90">90° searah jarum</option>
+          <option value="180">180°</option>
+          <option value="270">270° searah jarum</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="flipH" /> Flip horizontal</label>
+      <label class="check"><input type="checkbox" id="flipV" /> Flip vertikal</label>
+      <label class="check"><input type="checkbox" id="bgEnable" /> Background warna</label>
+      <input type="color" id="bgColor" value="#ffffff" disabled />
+
+      <div class="export-box">
+      <h3>Export</h3>
+      <label>Format
+        <select id="exportFormat">
+          <option value="png">PNG (transparan)</option>
+          <option value="webp">WEBP</option>
+        </select>
+      </label>
+      <label>Nama file
+        <input type="text" id="exportName" placeholder="pixelforge" maxlength="120" />
+      </label>
+      <button id="exportBtn" class="primary" disabled>Export</button>
+      </div>
+    </aside>
+
+    <footer class="status-bar">
+      <span id="backendStatus">Menghubungkan ke backend…</span>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="resultLink"></span>
+    </footer>
+  </div>
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
