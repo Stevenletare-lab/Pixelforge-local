@@ -48,6 +48,14 @@ Chromium headless dijalankan via Playwright (`executable_path` ke binary Chromiu
 - Hasil ukur (gambar uji kulit 5%): nada hangat median cut 16 = 1; k-means 16 = 7; k-means 32 = 12.
 - Status: Windows dan macOS belum diuji di mesin fisik. Pemeriksaan lewat checklist di `CROSS_PLATFORM.md`.
 
+## Desain UI (pass /awwwards)
+- Sistem desain ada di `DESIGN.md` (konsep, palet berperan, tipografi, pola state, aturan gerak).
+- Aksen diganti dari ungu ke amber. Logo punya tanda 2x2 piksel.
+- Momen khas: "snap" pada pratinjau (blur ke tajam, 180 ms). Dimatikan di reduced motion.
+- Aksesibilitas: skip link, aria-current di menu aktif, fokus terlihat di semua kontrol, dropzone bisa dibuka dengan keyboard.
+- Layout diuji di 1366x768 dan 390 px: tidak ada overflow horizontal.
+- Tidak memakai GSAP, WebGL, atau smooth scroll: alat kerja lokal, efek seperti itu tidak menambah nilai di sini.
+
 ## Known limitations
 - Batch hanya 1 job berjalan sekaligus (disengaja, supaya CPU/RAM aman di laptop biasa).
 - Crop, before/after, dan palet custom dari UI belum ada.

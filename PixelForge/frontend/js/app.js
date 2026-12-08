@@ -1,4 +1,4 @@
-// PixelForge frontend — Image Studio (Phase 2).
+// PixelForge frontend - Image Studio (Phase 2).
 // Talks only to the local API. Never sends filesystem paths.
 
 const $ = (id) => document.getElementById(id);
@@ -123,6 +123,10 @@ async function renderPreview() {
     if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
     state.previewUrl = URL.createObjectURL(blob);
     $("previewImg").src = state.previewUrl;
+    const img = $("previewImg");
+    img.classList.remove("snap");
+    void img.offsetWidth; // restart the snap animation
+    img.classList.add("snap");
     setStatus("Pratinjau diperbarui");
   } catch (err) {
     setStatus(err.message, true);
@@ -192,6 +196,7 @@ function pickFile(files) {
 }
 
 dropzone.addEventListener("click", () => fileInput.click());
+dropzone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
 $("openFile").addEventListener("click", () => fileInput.click());
 fileInput.addEventListener("change", () => pickFile(fileInput.files));
 dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });

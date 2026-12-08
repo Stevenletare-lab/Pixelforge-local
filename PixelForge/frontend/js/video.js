@@ -1,4 +1,4 @@
-// PixelForge frontend — Video Studio (Phase 3).
+// PixelForge frontend - Video Studio (Phase 3).
 // Long work (export) runs as a backend job; this page polls its status.
 
 const $ = (id) => document.getElementById(id);
@@ -112,6 +112,10 @@ async function renderPreview() {
     if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
     state.previewUrl = URL.createObjectURL(blob);
     $("previewImg").src = state.previewUrl;
+    const img = $("previewImg");
+    img.classList.remove("snap");
+    void img.offsetWidth; // restart the snap animation
+    img.classList.add("snap");
     setStatus("Pratinjau diperbarui");
   } catch (err) {
     setStatus(err.message, true);
@@ -191,6 +195,7 @@ const fileInput = $("fileInput");
 const pickFile = (files) => files && files[0] && uploadFile(files[0]);
 
 dropzone.addEventListener("click", () => fileInput.click());
+dropzone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
 $("openFile").addEventListener("click", () => fileInput.click());
 fileInput.addEventListener("change", () => pickFile(fileInput.files));
 dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });

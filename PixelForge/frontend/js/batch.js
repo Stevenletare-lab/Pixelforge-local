@@ -1,4 +1,4 @@
-// PixelForge — Batch & Presets page.
+// PixelForge - Batch & Presets page.
 // Every name from the user is rendered with textContent (never innerHTML).
 
 const $ = (id) => document.getElementById(id);
@@ -286,7 +286,7 @@ function renderJobs(jobs) {
   $("queueEmpty").hidden = jobs.length > 0;
   for (const job of jobs) {
     const tr = document.createElement("tr");
-    tr.appendChild(el("td", job.name || "—"));
+    tr.appendChild(el("td", job.name || "-"));
     tr.appendChild(el("td", job.kind === "video_export" ? "Video" : "Gambar"));
     tr.appendChild(el("td", job.status, `status-${job.status}`));
     tr.appendChild(el("td", `${Math.round(job.progress * 100)}%`));
@@ -354,7 +354,7 @@ async function refreshHistory() {
   for (const e of entries) {
     const tr = document.createElement("tr");
     tr.appendChild(el("td", e.created.replace("T", " ")));
-    tr.appendChild(el("td", e.filename || e.name || "—"));
+    tr.appendChild(el("td", e.filename || e.name || "-"));
     tr.appendChild(el("td", e.kind === "video_export" ? "Video" : "Gambar"));
     tr.appendChild(el("td", e.status, `status-${e.status}`));
     tr.appendChild(el("td", e.message || e.format || "", "msg"));
@@ -415,6 +415,7 @@ async function loadPalettes() {
 // ---------- wiring ----------
 const dropzone = $("dropzone");
 dropzone.addEventListener("click", () => $("fileInput").click());
+dropzone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("fileInput").click(); } });
 $("fileInput").addEventListener("change", () => addFiles($("fileInput").files));
 dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
 dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));

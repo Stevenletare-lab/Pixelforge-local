@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PixelForge — Batch & Presets</title>
+  <title>PixelForge - Batch & Presets</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
   <div class="app">
     <aside class="sidebar">
-      <div class="logo">PixelForge</div>
-      <nav>
+      <div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PixelForge</div>
+      <nav aria-label="Menu utama">
         <a class="nav-item" href="index.html">Image Studio</a>
         <a class="nav-item" href="video.html">Video Studio</a>
-        <button class="nav-item active">Batch &amp; Presets</button>
+        <button class="nav-item active" aria-current="page">Batch &amp; Presets</button>
         <button class="nav-item" id="navHistory">History</button>
         <button class="nav-item" id="navSettings">Settings</button>
       </nav>
     </aside>
 
-    <main class="workspace scroll">
+    <main id="main" class="workspace scroll">
       <header class="toolbar">
         <span class="toolbar-title" id="batchInfo">Batch: pilih satu atau lebih file</span>
         <div class="toolbar-controls">
@@ -28,7 +29,7 @@
       </header>
 
       <section class="batch-section">
-        <div class="dropzone small" id="dropzone">
+        <div role="button" tabindex="0" aria-label="Pilih file untuk diunggah" class="dropzone small" id="dropzone">
           <p class="dz-title">Drop banyak gambar atau video di sini</p>
           <p class="dz-sub">Gambar: PNG, JPG, WEBP, BMP, TIFF • Video: MP4, MOV, WEBM, MKV</p>
           <input type="file" id="fileInput" multiple hidden
@@ -95,7 +96,7 @@
       <label>Dithering
         <select id="dither">
           <option value="none">None</option>
-          <option value="floyd">Floyd–Steinberg</option>
+          <option value="floyd">Floyd-Steinberg</option>
           <option value="bayer">Bayer (ordered)</option>
         </select>
       </label>

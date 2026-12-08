@@ -7,11 +7,12 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
   <div class="app">
     <aside class="sidebar">
-      <div class="logo">PixelForge</div>
-      <nav>
-        <button class="nav-item active" data-view="image">Image Studio</button>
+      <div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PixelForge</div>
+      <nav aria-label="Menu utama">
+        <button class="nav-item active" aria-current="page" data-view="image">Image Studio</button>
         <a class="nav-item" href="video.html">Video Studio</a>
         <a class="nav-item" href="batch.html">Batch Processing</a>
         <a class="nav-item" href="batch.html#presetPanel">Presets</a>
@@ -20,7 +21,7 @@
       </nav>
     </aside>
 
-    <main class="workspace">
+    <main id="main" class="workspace">
       <header class="toolbar">
         <span class="toolbar-title" id="fileInfo">Belum ada gambar</span>
         <div class="toolbar-controls">
@@ -32,7 +33,7 @@
         </div>
       </header>
       <section class="canvas" id="canvas">
-        <div class="dropzone" id="dropzone">
+        <div role="button" tabindex="0" aria-label="Pilih file untuk diunggah" class="dropzone" id="dropzone">
           <p class="dz-title">Drop gambar di sini</p>
           <p class="dz-sub">PNG, JPG, WEBP, BMP, TIFF • atau klik untuk memilih</p>
           <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff" hidden />
@@ -67,7 +68,7 @@
       <label>Mode
         <select id="dither">
           <option value="none">None</option>
-          <option value="floyd">Floyd–Steinberg</option>
+          <option value="floyd">Floyd-Steinberg</option>
           <option value="bayer">Bayer (ordered)</option>
         </select>
       </label>
