@@ -4,7 +4,7 @@ A local-first image and video to pixel art converter. Runs on your own computer,
 
 > Status: **Phase 1–4 implemented** (image, video, batch, presets, history). Final cross-platform checks are pending. See `docs/CODEX_HANDOFF.md`.
 
-## ✨ Features (planned / in progress)
+## ✨ Features
 - 🖼️ Image Studio: pixel size, palette quantization, dithering, export (planned)
 - 🎞️ Video Studio: pixel art video with consistent palette, audio preservation (planned)
 - 📦 Batch processing and presets (planned)
@@ -27,7 +27,6 @@ Auto (from image) plus Monochrome, 8-bit Retro, Game Boy Inspired, Pastel, Limit
 ## 🎨 Palet
 Auto (dari gambar) plus Monochrome, 8-bit Retro, Game Boy Inspired, Pastel, Limited, Skin & Cream (kulit/krem), Earth, Sunset, Ocean, Neon, dan Grayscale.
 
-
 ## 📜 License
 MIT License.
 
@@ -39,7 +38,7 @@ Konverter gambar dan video menjadi pixel art yang berjalan di komputer Anda send
 
 > Status: **Phase 1–4 sudah dibuat** (gambar, video, batch, preset, riwayat). Pemeriksaan lintas OS dan dokumentasi akhir masih dikerjakan. Lihat `docs/CODEX_HANDOFF.md`.
 
-## ✨ Fitur (rencana / sedang dikerjakan)
+## ✨ Fitur
 - 🖼️ Image Studio: ukuran pixel, palet, dithering, transformasi, export PNG/WEBP
 - 🎞️ Video Studio: palet konsisten di seluruh video, audio dipertahankan, export MP4, bisa dibatalkan
 - 📦 Batch processing, preset (import/export JSON), riwayat
@@ -58,7 +57,6 @@ Launcher akan membuat virtual environment, memasang dependensi, lalu membuka `ht
 
 ## 🎨 Palet
 Auto (dari gambar) plus Monochrome, 8-bit Retro, Game Boy Inspired, Pastel, Limited, Skin & Cream (kulit/krem), Earth, Sunset, Ocean, Neon, dan Grayscale.
-
 
 ## 📜 Lisensi
 MIT License.
