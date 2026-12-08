@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelForge - Batch & Presets</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PixelForge</div>
+      <nav aria-label="Menu utama">
+        <a class="nav-item" href="index.html">Image Studio</a>
+        <a class="nav-item" href="video.html">Video Studio</a>
+        <button class="nav-item active" aria-current="page">Batch &amp; Presets</button>
+        <button class="nav-item" id="navHistory">History</button>
+        <button class="nav-item" id="navSettings">Settings</button>
+      </nav>
+    </aside>
+
+    <main id="main" class="workspace scroll">
+      <header class="toolbar">
+        <span class="toolbar-title" id="batchInfo">Batch: pilih satu atau lebih file</span>
+        <div class="toolbar-controls">
+          <button id="btnOpenOutput">Buka folder output</button>
+        </div>
+      </header>
+
+      <section class="batch-section">
+        <div role="button" tabindex="0" aria-label="Pilih file untuk diunggah" class="dropzone small" id="dropzone">
+          <p class="dz-title">Drop banyak gambar atau video di sini</p>
+          <p class="dz-sub">Gambar: PNG, JPG, WEBP, BMP, TIFF • Video: MP4, MOV, WEBM, MKV</p>
+          <input type="file" id="fileInput" multiple hidden
+                 accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.mp4,.mov,.webm,.mkv" />
+        </div>
+        <ul class="file-list" id="fileList"></ul>
+        <button class="primary wide" id="btnStart" disabled>Mulai batch</button>
+      </section>
+
+      <section class="batch-section" id="queueSection">
+        <h3>Antrean job</h3>
+        <table class="table">
+          <thead><tr><th>Nama</th><th>Jenis</th><th>Status</th><th>Progres</th><th>Aksi</th></tr></thead>
+          <tbody id="queueBody"></tbody>
+        </table>
+        <p class="muted" id="queueEmpty">Belum ada job.</p>
+      </section>
+
+      <section class="batch-section" id="historySection">
+        <div class="row-between">
+          <h3>Riwayat</h3>
+          <button class="ghost" id="btnClearHistory">Hapus riwayat</button>
+        </div>
+        <table class="table">
+          <thead><tr><th>Waktu</th><th>Nama</th><th>Jenis</th><th>Status</th><th>Keterangan</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        <p class="muted" id="historyEmpty">Riwayat kosong.</p>
+      </section>
+    </main>
+
+    <aside class="settings-panel" id="settingsPanel">
+      <h3 id="presetPanel">Preset</h3>
+      <label>Pilih preset
+        <select id="presetSelect"></select>
+      </label>
+      <div class="btn-row">
+        <button class="ghost" id="btnApply">Terapkan</button>
+        <button class="ghost" id="btnDelete">Hapus</button>
+      </div>
+      <label>Nama preset baru
+        <input type="text" id="presetName" maxlength="60" placeholder="Nama preset" />
+      </label>
+      <div class="btn-row">
+        <button class="ghost" id="btnSave">Simpan dari pengaturan</button>
+        <button class="ghost" id="btnRename">Ubah nama</button>
+      </div>
+      <div class="btn-row">
+        <button class="ghost" id="btnExportPreset">Export JSON</button>
+        <button class="ghost" id="btnImportPreset">Import JSON</button>
+      </div>
+      <input type="file" id="presetFile" accept=".json,application/json" hidden />
+
+      <h3>Pixel</h3>
+      <label>Ukuran pixel <output id="pixelSizeOut">4</output>
+        <input type="range" id="pixelSize" min="1" max="64" value="4" />
+      </label>
+      <label>Palet
+        <select id="palette"></select>
+      </label>
+      <label>Jumlah warna (Auto) <output id="colorsOut">32</output>
+        <input type="range" id="colors" min="2" max="64" value="32" />
+      </label>
+      <label>Dithering
+        <select id="dither">
+          <option value="none">None</option>
+          <option value="floyd">Floyd-Steinberg</option>
+          <option value="bayer">Bayer (ordered)</option>
+        </select>
+      </label>
+      <label>Intensitas Bayer <output id="ditherOut">100</output>%
+        <input type="range" id="ditherIntensity" min="0" max="100" value="100" />
+      </label>
+
+      <h3>Efek</h3>
+      <label>Brightness <output id="brightnessOut">100</output>%
+        <input type="range" id="brightness" min="0" max="200" value="100" />
+      </label>
+      <label>Contrast <output id="contrastOut">100</output>%
+        <input type="range" id="contrast" min="0" max="200" value="100" />
+      </label>
+      <label>Saturation <output id="saturationOut">100</output>%
+        <input type="range" id="saturation" min="0" max="200" value="100" />
+      </label>
+      <label>Rotasi
+        <select id="rotate">
+          <option value="0">0°</option>
+          <option value="90">90° searah jarum</option>
+          <option value="180">180°</option>
+          <option value="270">270° searah jarum</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="flipH" /> Flip horizontal</label>
+      <label class="check"><input type="checkbox" id="flipV" /> Flip vertikal</label>
+
+      <h3>Output</h3>
+      <label>Format gambar
+        <select id="exportFormat">
+          <option value="png">PNG</option>
+          <option value="webp">WEBP</option>
+        </select>
+      </label>
+      <label>FPS video
+        <select id="fps">
+          <option value="">Otomatis (maks 30)</option>
+          <option value="12">12</option>
+          <option value="15">15</option>
+          <option value="24">24</option>
+          <option value="30">30</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="keepAudio" checked /> Pertahankan audio video</label>
+
+      <h3>Aplikasi</h3>
+      <label>Tema
+        <select id="theme">
+          <option value="dark">Gelap</option>
+          <option value="light">Terang</option>
+        </select>
+      </label>
+      <button class="ghost wide" id="btnClearTemp">Bersihkan file sementara</button>
+      <p class="muted">Menghapus salinan upload dan file sementara. Hasil di folder output tidak dihapus.</p>
+      <p class="muted" id="settingsMsg"></p>
+    </aside>
+
+    <footer class="status-bar">
+      <span id="backendStatus">Menghubungkan ke backend…</span>
+    </footer>
+  </div>
+  <script src="js/batch.js" type="module"></script>
+</body>
+</html>

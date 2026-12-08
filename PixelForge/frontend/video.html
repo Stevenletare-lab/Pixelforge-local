@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelForge - Video Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PixelForge</div>
+      <nav aria-label="Menu utama">
+        <a class="nav-item" href="index.html">Image Studio</a>
+        <button class="nav-item active" aria-current="page">Video Studio</button>
+        <a class="nav-item" href="batch.html">Batch Processing</a>
+        <a class="nav-item" href="batch.html#presetPanel">Presets</a>
+        <a class="nav-item" href="batch.html#historySection">History</a>
+        <a class="nav-item" href="batch.html#settingsPanel">Settings</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="workspace">
+      <header class="toolbar">
+        <span class="toolbar-title" id="fileInfo">Belum ada video</span>
+        <div class="toolbar-controls">
+          <button id="openFile">Buka video</button>
+        </div>
+      </header>
+      <section class="canvas" id="canvas">
+        <div role="button" tabindex="0" aria-label="Pilih file untuk diunggah" class="dropzone" id="dropzone">
+          <p class="dz-title">Drop video di sini</p>
+          <p class="dz-sub">MP4, MOV, WEBM, MKV • audio asli dipertahankan</p>
+          <input type="file" id="fileInput" accept=".mp4,.mov,.webm,.mkv" hidden />
+        </div>
+        <div class="preview-wrap" id="previewWrap" hidden>
+          <img id="previewImg" alt="Pratinjau frame pixel art" />
+        </div>
+      </section>
+      <section class="timeline" id="timeline" hidden>
+        <label>Waktu pratinjau <output id="timeOut">0.0 s</output>
+          <input type="range" id="time" min="0" max="0" step="0.05" value="0" />
+        </label>
+      </section>
+    </main>
+
+    <aside class="settings-panel">
+      <h3>Pixel</h3>
+      <label>Ukuran pixel <output id="pixelSizeOut">4</output>
+        <input type="range" id="pixelSize" min="1" max="64" value="4" />
+      </label>
+      <label>Lebar output (px, kosong = asli)
+        <input type="number" id="outWidth" min="2" max="4096" placeholder="auto" />
+      </label>
+
+      <h3>Warna</h3>
+      <label>Palet
+        <select id="palette"></select>
+      </label>
+      <label>Jumlah warna (Auto) <output id="colorsOut">32</output>
+        <input type="range" id="colors" min="2" max="64" value="32" />
+      </label>
+      <label>Dithering
+        <select id="dither">
+          <option value="none">None</option>
+          <option value="floyd">Floyd-Steinberg</option>
+          <option value="bayer">Bayer (ordered)</option>
+        </select>
+      </label>
+
+      <h3>Video</h3>
+      <label>FPS output
+        <select id="fps">
+          <option value="">Otomatis (maks 30)</option>
+          <option value="12">12</option>
+          <option value="15">15</option>
+          <option value="24">24</option>
+          <option value="30">30</option>
+        </select>
+      </label>
+      <label>Mulai (detik) <input type="number" id="start" min="0" step="0.1" value="0" /></label>
+      <label>Selesai (detik, kosong = akhir) <input type="number" id="end" min="0" step="0.1" placeholder="akhir" /></label>
+      <label class="check"><input type="checkbox" id="keepAudio" checked /> Pertahankan audio</label>
+
+      <div class="export-box">
+      <h3>Export</h3>
+      <label>Nama file <input type="text" id="exportName" placeholder="pixelforge_video" maxlength="120" /></label>
+      <button id="exportBtn" class="primary" disabled>Export MP4</button>
+      <button id="cancelBtn" class="secondary" hidden>Batalkan</button>
+      <p class="muted" id="audioNote"></p>
+      </div>
+    </aside>
+
+    <footer class="status-bar">
+      <span id="backendStatus">Menghubungkan ke backend…</span>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="resultLink"></span>
+    </footer>
+  </div>
+  <script src="js/video.js" type="module"></script>
+</body>
+</html>
